@@ -6,7 +6,7 @@ export default function App() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Helper for evaluators to quickly test without typing
+ 
   const loadExample = () => {
     setInputData('[\n  "A->B", "A->C", "B->D", "C->E", "E->F",\n  "X->Y", "Y->Z", "Z->X",\n  "P->Q", "Q->R",\n  "G->H", "G->H", "G->I",\n  "hello", "1->2", "A->"\n]');
     setError('');
@@ -29,9 +29,7 @@ export default function App() {
       if (!Array.isArray(parsedData)) {
           throw new Error("Input must be a valid JSON array.");
       }
-
-      // IMPORTANT: Replace this with your Vercel URL before final deployment
-      const res = await fetch('http://localhost:3000/bfhl', {
+      const res = await fetch('bfhl-challenge-bzb7y4pm6-vivek724464s-projects.vercel.app', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ data: parsedData }),
